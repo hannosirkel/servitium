@@ -4,7 +4,7 @@
   "private": true,
   "description": "The Servitium community service",
   "engines": {
-    "node": ">=24.23.0"
+    "node": ">=26.14.0"
   },
   "scripts": {
     "build": "vite build && vite build --config vite.chess.config.ts && vite build --config vite.mtg.config.ts && vite build --config vite.ludus.config.ts",
