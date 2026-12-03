@@ -163,7 +163,7 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL
           scanners: vuln
-          version: v0.70.0
+          version: v0.77.0
 
       - name: Retain the vulnerability report
         if: ${{ always() && hashFiles('trivy-results.json') != '' }}
