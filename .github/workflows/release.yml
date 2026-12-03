@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -31,7 +31,7 @@ jobs:
 
   publish:
     needs: validate
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
@@ -105,7 +105,7 @@ jobs:
 
   promote:
     needs: publish
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     environment: live
     permissions: {}
     env:
