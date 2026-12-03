@@ -24,12 +24,12 @@ jobs:
       - name: Lint the workflows
         run: |
           set -euo pipefail
-          pip install zizmor==1.29.0
+          pip install zizmor==1.33.1
           zizmor .github/workflows/
 
       - name: Check documentation layout
-        # DavidAnson/markdownlint-cli2-action v24.2.0
-        uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff
+        # DavidAnson/markdownlint-cli2-action v25.1.0
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7
         with:
           globs: '**/*.md'
 
@@ -39,6 +39,13 @@ jobs:
         with:
           args: --no-progress --config lychee.toml './**/*.md'
           fail: true
+
+      - name: Set up the image's Node.js major
+        # actions/setup-node v7.2.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          package-manager-cache: false
 
       - name: Install locked dependencies
         run: npm ci

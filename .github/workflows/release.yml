@@ -23,6 +23,13 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
+      - name: Set up the image's Node.js major
+        # actions/setup-node v7.2.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          package-manager-cache: false
+
       - name: Install locked dependencies
         run: npm ci
 
@@ -46,8 +53,8 @@ jobs:
           persist-credentials: false
 
       - name: Set up the attestation-capable Buildx driver
-        # docker/setup-buildx-action v4.3.0
-        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e
+        # docker/setup-buildx-action v4.4.1
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 
       - name: Authenticate to GHCR
         env:
@@ -88,8 +95,8 @@ jobs:
 
       - name: Retain the vulnerability report
         if: ${{ always() && hashFiles('trivy-results.json') != '' }}
-        # actions/upload-artifact v7.0.1
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        # actions/upload-artifact v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: trivy-live-${{ github.sha }}
           path: trivy-results.json
