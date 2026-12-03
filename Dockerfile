@@ -1,4 +1,4 @@
-FROM node:26.7.0-bookworm-slim@sha256:cd565714d4da3e84bfd341e31448f81d47c6362198f152345297c9c1154e6341
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
 
 WORKDIR /build
 COPY package.json package-lock.json ./
@@ -12,7 +12,7 @@ COPY src/ludus ./src/ludus
 COPY src/shared ./src/shared
 RUN npm run build
 
-FROM node:26.7.0-bookworm-slim@sha256:cd565714d4da3e84bfd341e31448f81d47c6362198f152345297c9c1154e6341
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
 
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
