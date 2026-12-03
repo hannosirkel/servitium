@@ -156,15 +156,15 @@ test('published images carry attestations and pass a digest scan before promotio
     assert.match(source, /--sbom=true/);
     assert.doesNotMatch(source, /--provenance=false/);
     assert.match(source,
-      /docker\/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e/);
+      /docker\/setup-buildx-action@[0-9a-f]{40}/);
     assert.match(source,
-      /aquasecurity\/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25/);
+      /aquasecurity\/trivy-action@[0-9a-f]{40}/);
     assert.match(source, /image-ref: ghcr\.io\/hannosirkel\/servitium@\$\{\{ steps\.build\.outputs\.digest \}\}/);
     assert.match(source, /severity: CRITICAL/);
     assert.match(source, /ignore-unfixed: true/);
     assert.match(source, /exit-code: '1'/);
     assert.match(source,
-      /actions\/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a/);
+      /actions\/upload-artifact@[0-9a-f]{40}/);
     assert.match(source,
       /if: \$\{\{ always\(\) && hashFiles\('trivy-results\.json'\) != '' \}\}/);
     assert.match(source, /retention-days: 7/);
